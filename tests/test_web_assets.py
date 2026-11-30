@@ -28,6 +28,7 @@ class TestWebAssets(unittest.TestCase):
             "/design.js": ("design.js", "text/javascript; charset=utf-8"),
             "/checker.js": ("checker.js", "text/javascript; charset=utf-8"),
             "/network.svg": ("network.svg", "image/svg+xml"),
+            "/favicon.svg": ("favicon.svg", "image/svg+xml"),
         }
         for path, (filename, mime) in expected.items():
             with self.subTest(path=path), patch.object(index, "_web_bytes", return_value=b"test \xe2\x9c\x93") as read:

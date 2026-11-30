@@ -11,7 +11,7 @@ Plus the product surface around the miner:
 
 GET  /, /providers, /guide, /receipts, /watch   (web/*.html pages)
 GET  /og.png                                    (web/og.png share image)
-GET  /design.css, /design.js, /checker.js, /network.svg (web UI assets)
+GET  /design.css, /design.js, /checker.js, /network.svg, /favicon.svg (web UI assets)
 GET  /receipts.json, /attempts.json, /watchlist.json  (repo-root JSON files)
 GET  /watch_results.json                        (dated direct-check results)
 POST /api/check       JSON in/out version of the full DownProof flow:
@@ -72,6 +72,7 @@ _WEB_ASSETS = {
     "/design.js": ("design.js", "text/javascript; charset=utf-8"),
     "/checker.js": ("checker.js", "text/javascript; charset=utf-8"),
     "/network.svg": ("network.svg", "image/svg+xml"),
+    "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
 _web_cache: dict[str, str | None] = {}
 _web_bytes_cache: dict[str, bytes | None] = {}
