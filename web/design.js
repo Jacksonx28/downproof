@@ -83,40 +83,6 @@
       if (event.matches) closeMenu();
     });
 
-    // The long homepage gets a compact return control only after a meaningful scroll.
-    if (document.querySelector('.hero') && document.getElementById('checker')) {
-      const compactScreen = matchMedia('(max-width:850px)');
-      const topButton = document.createElement('button');
-      topButton.type = 'button';
-      topButton.className = 'scroll-top';
-      topButton.hidden = true;
-      topButton.setAttribute('aria-label', 'Scroll to top');
-      topButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span>';
-      document.body.append(topButton);
-      let scrollFrame = 0;
-      function updateTopButton() {
-        scrollFrame = 0;
-        const editing = document.activeElement?.matches('input,select,textarea');
-        const show = compactScreen.matches && scrollY > Math.max(innerHeight * 1.5, 800) && !editing;
-        const wasHidden = topButton.hidden;
-        topButton.hidden = !show;
-        if (show && wasHidden) animate(topButton, [{opacity: 0, translate: '0 8px'}, {opacity: 1, translate: '0 0'}], {duration: 200, easing: 'ease-out'});
-      }
-      function scheduleTopUpdate() {
-        if (!scrollFrame) scrollFrame = requestAnimationFrame(updateTopButton);
-      }
-      addEventListener('scroll', scheduleTopUpdate, {passive: true});
-      addEventListener('resize', scheduleTopUpdate, {passive: true});
-      document.addEventListener('focusin', scheduleTopUpdate);
-      document.addEventListener('focusout', scheduleTopUpdate);
-      compactScreen.addEventListener('change', updateTopButton);
-      topButton.addEventListener('click', () => {
-        document.querySelector('.site-header .brand')?.focus({preventScroll: true});
-        scrollTo({top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth'});
-      });
-      updateTopButton();
-    }
-
     // Content is always visible without JS. Motion enhances its first appearance.
     let observer;
     const reveals = document.querySelectorAll('.hero-heading > *, .section-heading, .feature, .trust-copy, .proof-card, .faq-grid > div, .final-cta .wrap, .page-heading > *, .toolbar, .cards > article, .steps > article, .watch-banner, .footer-grid > *');
