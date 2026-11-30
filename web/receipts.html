@@ -95,7 +95,7 @@
 .secondary-page .entry-chev{font-size:19px;color:var(--muted);transition:transform .25s}.secondary-page .entry.open .entry-chev{transform:rotate(90deg)}.secondary-page .entry-detail{padding:0 0 24px 21px;animation:detailIn .25s ease}
 .secondary-page .d-panel{padding:10px 22px;background:var(--panel2);border:1px solid var(--border);border-radius:10px}.secondary-page .d-row{display:flex;gap:22px;padding:12px 0;border-top:1px solid var(--border);font-size:13px}.secondary-page .d-row:first-child{border:0}.secondary-page .dk{color:var(--faint);flex:0 0 80px}.secondary-page .dv{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.7}.secondary-page .dv.mono{font-size:11px}
 .secondary-page .copy-btn,.secondary-page .fchip,.secondary-page button.secondary{padding:10px 14px;border:1px solid var(--border2);border-radius:7px;background:var(--panel);color:var(--text);font:12px var(--body);cursor:pointer}.secondary-page .copy-btn{align-self:flex-start;flex:none}.secondary-page .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.secondary-page .fchip[aria-pressed=true]{color:var(--bg);background:var(--accent);border-color:var(--accent)}.secondary-page .fchip .n{margin-left:8px;opacity:.65}
-.secondary-page .attempts-summary,.secondary-page .pager-count{font:12px var(--mono);color:var(--faint)}.secondary-page .pager{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}
+.secondary-page .attempts-summary,.secondary-page .pager-count{font:12px var(--mono);color:var(--faint)}.secondary-page .pager{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px;flex-wrap:wrap}.secondary-page .pager-actions{display:flex;gap:10px;flex-wrap:wrap}.secondary-page .pager button:disabled{opacity:.4;cursor:not-allowed}.secondary-page .feed{scroll-margin-top:110px}
 .secondary-page [hidden]{display:none!important}
 @keyframes detailIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.secondary-page .page-main{width:calc(100% - 48px)}.secondary-page .page-heading{grid-template-columns:1fr;gap:25px}.secondary-page .heading-aside{display:flex;gap:40px;border-left:0;border-top:1px solid var(--border);padding:24px 0 0}.secondary-page .heading-aside strong{font-size:25px}.secondary-page .steps{grid-template-columns:1fr!important}.secondary-page .section-head{align-items:flex-start;flex-direction:column;gap:16px}}
@@ -105,7 +105,7 @@
 </head>
 <body class="secondary-page receipts-page">
 <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="nav-inner"><a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="#FF4D00"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a><nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="/#checker">Check</a><a href="/providers">Providers</a><a href="/receipts" class="active" aria-current="page">Proof ledger</a><a href="/watch">Watchlist</a><a href="/guide">Filing guide</a></nav><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐</button><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></div></header>
-<main class="page-main" id="main"><section class="page-heading"><div><div class="eyebrow">THE PUBLIC PROOF LEDGER</div><h1>Every receipt.<br>Nothing hidden.</h1><p>Explore paid Telegraph purchases, inspect the exact records, and see every attempt—including failed requests and fallbacks. Free browser checks are separate from paid engine receipts.</p></div><aside class="heading-aside"><div><strong>Traceable</strong><span>RECEIPTS & SIGNALS</span></div><div><strong>Open record</strong><span>SUCCESSES & FAILURES</span></div></aside></section>
+<main class="page-main" id="main"><section class="page-heading"><div><div class="eyebrow">THE PUBLIC PROOF LEDGER</div><h1>Every receipt.<br>Nothing hidden.</h1><p>Explore paid Telegraph purchases, inspect the exact records, and see every attempt, including failed requests and fallbacks. Free browser checks are separate from paid engine receipts.</p></div><aside class="heading-aside"><div><strong>Traceable</strong><span>RECEIPTS & SIGNALS</span></div><div><strong>Open record</strong><span>SUCCESSES & FAILURES</span></div></aside></section>
 
   <section class="section" style="margin-top:36px;padding-top:36px">
     <div class="cards" style="margin-top:0">
@@ -157,10 +157,13 @@
       <div class="toolbar"><label class="search-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="receipt-search" placeholder="Search URL, miner, receipt, or verdict" aria-label="Search paid purchases"></label><a class="toolbar-meta" href="/receipts.json">Open raw ledger</a></div><div class="feed" id="ledger-wrap">
         <ul class="feed-list" id="ledger-body"></ul><p class="feed-none" id="receipt-none" hidden>No purchases match your search.</p>
       </div>
-      <div class="pager" id="ledger-pager" style="display:none">
-        <span class="pager-count" id="ledger-count"></span>
-        <button class="secondary" id="ledger-more" type="button">Show more</button>
-      </div>
+      <nav class="pager" id="ledger-pager" style="display:none" aria-label="Paginate paid purchases">
+        <span class="pager-count" id="ledger-count" role="status" aria-live="polite"></span>
+        <div class="pager-actions">
+          <button class="secondary" id="ledger-previous" type="button" aria-controls="ledger-body" disabled>Previous list</button>
+          <button class="secondary" id="ledger-next" type="button" aria-controls="ledger-body">Next list</button>
+        </div>
+      </nav>
       <div class="empty-state" id="ledger-empty" style="display:none">No paid engine purchases are recorded in this ledger yet.</div>
     </div>
   </section>
@@ -177,10 +180,13 @@
         <ul class="feed-list" id="attempts-body"></ul>
       </div>
       <p class="feed-none" id="attempts-none" style="display:none">No attempts with this status yet.</p>
-      <div class="pager" id="attempts-pager" style="display:none">
-        <span class="pager-count" id="attempts-count"></span>
-        <button class="secondary" id="attempts-more" type="button">Show more</button>
-      </div>
+      <nav class="pager" id="attempts-pager" style="display:none" aria-label="Paginate attempts">
+        <span class="pager-count" id="attempts-count" role="status" aria-live="polite"></span>
+        <div class="pager-actions">
+          <button class="secondary" id="attempts-previous" type="button" aria-controls="attempts-body" disabled>Previous list</button>
+          <button class="secondary" id="attempts-next" type="button" aria-controls="attempts-body">Next list</button>
+        </div>
+      </nav>
       <div class="empty-state" id="attempts-empty" style="display:none">No engine attempts logged yet.</div>
     </div>
   </section>
@@ -340,17 +346,21 @@
         // Paginated in 10s, in the order the ledger stores them. Totals
         // above always cover every purchase, not just the ones on screen.
         var PAGE = 10;
-        var shown = PAGE;
+        var page = 0;
         var openIdx = -1;
         var body = document.getElementById("ledger-body");
         var pager = document.getElementById("ledger-pager");
         var count = document.getElementById("ledger-count");
-        var more = document.getElementById("ledger-more");
+        var previous = document.getElementById("ledger-previous");
+        var next = document.getElementById("ledger-next");
         function render(focusIdx) {
           var search=document.getElementById('receipt-search').value.trim().toLowerCase();
           var matched=purchases.map(function(p,i){return {p:p,i:i};}).filter(function(item){return JSON.stringify(item.p).toLowerCase().includes(search);});
+          var pages = Math.ceil(matched.length / PAGE);
+          page = Math.max(0, Math.min(page, pages - 1));
+          var start = page * PAGE;
           document.getElementById('receipt-none').hidden=matched.length>0;
-          body.innerHTML = matched.slice(0, shown).map(function (item) { var p=item.p, i=item.i;
+          body.innerHTML = matched.slice(start, start + PAGE).map(function (item) { var p=item.p, i=item.i;
             var open = i === openIdx;
             var hash = p.receipt_id || p.signal_id || "";
             var cost = p.cost_usdc != null ? Number(p.cost_usdc).toFixed(2) + " USDC" : "";
@@ -379,12 +389,24 @@
             var b = body.querySelector('.entry-head[data-i="' + focusIdx + '"]');
             if (b) b.focus();
           }
-          count.textContent = "Showing " + Math.min(shown, matched.length) + " of " + matched.length;
-          more.style.display = shown < matched.length ? "" : "none";
+          count.textContent = matched.length
+            ? "Page " + (page + 1) + " of " + pages + " · " + (start + 1) + " to " + Math.min(start + PAGE, matched.length) + " of " + matched.length + " purchases"
+            : "No matching purchases";
+          previous.disabled = page === 0;
+          next.disabled = page + 1 >= pages;
           pager.style.display = "flex";
         }
-        more.addEventListener("click", function () { shown += PAGE; render(); });
-        document.getElementById('receipt-search').addEventListener('input',function(){shown=PAGE;openIdx=-1;render();});
+        function changePage(direction) {
+          page += direction;
+          openIdx = -1;
+          render();
+          var first = body.querySelector(".entry-head");
+          if (first) first.focus({preventScroll: true});
+          wrap.scrollIntoView({block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+        }
+        previous.addEventListener("click", function () { changePage(-1); });
+        next.addEventListener("click", function () { changePage(1); });
+        document.getElementById('receipt-search').addEventListener('input',function(){page=0;openIdx=-1;render();});
         render();
       })
       .catch(function () {
@@ -510,7 +532,7 @@
         if (!attempts.length) { wrap.style.display = "none"; empty.style.display = "block"; return; }
         empty.style.display = "none";
         // Filter chips with counts. The filter applies to the full set
-        // first, then the show-in-10s window applies to what is left.
+        // first, then the selected ten-item page applies to what is left.
         // The summary line above always counts every attempt.
         var FILTERS = [
           { key: "all", label: "All", n: attempts.length },
@@ -524,19 +546,26 @@
           return '<button type="button" class="fchip" data-filter="' + f.key + '" aria-pressed="' + (f.key === "all" ? "true" : "false") + '">' + esc(f.label) + '<span class="n">' + f.n + "</span></button>";
         }).join("");
         var PAGE = 10;
-        var shown = PAGE;
+        var page = 0;
         var openIdx = -1;
         var body = document.getElementById("attempts-body");
         var none = document.getElementById("attempts-none");
         var pager = document.getElementById("attempts-pager");
         var count = document.getElementById("attempts-count");
-        var more = document.getElementById("attempts-more");
+        var previous = document.getElementById("attempts-previous");
+        var next = document.getElementById("attempts-next");
         function visible() {
-          return filter === "all" ? attempts : attempts.filter(function (a) { return a.status === filter; });
+          return attempts.map(function (a, i) { return {a: a, i: i}; }).filter(function (item) {
+            return filter === "all" || item.a.status === filter;
+          });
         }
         function render(focusIdx) {
           var list = visible();
-          body.innerHTML = list.slice(0, shown).map(function (a, i) {
+          var pages = Math.ceil(list.length / PAGE);
+          page = Math.max(0, Math.min(page, pages - 1));
+          var start = page * PAGE;
+          body.innerHTML = list.slice(start, start + PAGE).map(function (item) {
+            var a = item.a, i = item.i;
             var open = i === openIdx;
             var cost = a.cost_usdc != null ? Number(a.cost_usdc).toFixed(2) + " USDC" : "";
             var side = "";
@@ -569,8 +598,11 @@
             if (b) b.focus();
           }
           none.style.display = list.length ? "none" : "block";
-          count.textContent = "Showing " + Math.min(shown, list.length) + " of " + list.length;
-          more.style.display = shown < list.length ? "" : "none";
+          count.textContent = list.length
+            ? "Page " + (page + 1) + " of " + pages + " · " + (start + 1) + " to " + Math.min(start + PAGE, list.length) + " of " + list.length + " attempts"
+            : "No matching attempts";
+          previous.disabled = page === 0;
+          next.disabled = page + 1 >= pages;
           pager.style.display = "flex";
         }
         filtersEl.querySelectorAll(".fchip").forEach(function (chip) {
@@ -579,12 +611,21 @@
             filtersEl.querySelectorAll(".fchip").forEach(function (c) {
               c.setAttribute("aria-pressed", c === chip ? "true" : "false");
             });
-            shown = PAGE;
+            page = 0;
             openIdx = -1;
             render();
           });
         });
-        more.addEventListener("click", function () { shown += PAGE; render(); });
+        function changePage(direction) {
+          page += direction;
+          openIdx = -1;
+          render();
+          var first = body.querySelector(".entry-head");
+          if (first) first.focus({preventScroll: true});
+          wrap.scrollIntoView({block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+        }
+        previous.addEventListener("click", function () { changePage(-1); });
+        next.addEventListener("click", function () { changePage(1); });
         render();
       })
       .catch(function () {

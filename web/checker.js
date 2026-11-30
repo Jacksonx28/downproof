@@ -78,12 +78,12 @@
     $('sample-count').textContent=String(data.checks.length);
     const times=data.checks.map(item=>item.latency_ms).filter(v=>typeof v==='number'&&Number.isFinite(v));
     $('latency-value').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'No response';
-    $('samples').replaceChildren(...data.checks.map((sample,index)=>{ const row=node('div','sample'); row.append(node('span','',`SAMPLE ${String(index+1).padStart(2,'0')}`),node('span',sample.sla?.breached?'bad':'good',sample.status_code?'HTTP '+sample.status_code:(sample.is_up?'Responded':'No response')),node('span','',typeof sample.latency_ms==='number'?Math.round(sample.latency_ms)+' ms':'—'));if(sample.error)row.append(node('small','sample-error',sample.error));row.title=sample.summary||sample.error||'';return row; }));
+    $('samples').replaceChildren(...data.checks.map((sample,index)=>{ const row=node('div','sample'); row.append(node('span','',`SAMPLE ${String(index+1).padStart(2,'0')}`),node('span',sample.sla?.breached?'bad':'good',sample.status_code?'HTTP '+sample.status_code:(sample.is_up?'Responded':'No response')),node('span','',typeof sample.latency_ms==='number'?Math.round(sample.latency_ms)+' ms':'N/A'));if(sample.error)row.append(node('small','sample-error',sample.error));row.title=sample.summary||sample.error||'';return row; }));
     const credit=$('credit-result');credit.hidden=!data.owed;
     if(data.owed){credit.replaceChildren(node('span','','Estimated service credit'),node('strong','',new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(data.owed.amount)),node('p','',`${data.owed.pct}% of the affected monthly bill, using your supplied monthly uptime. Provider terms and exclusions apply; this is not an approved refund.`));}
     $('raw-output').textContent=JSON.stringify(data,null,2);
     lastKind=breached?'claim-draft':'check-record';
-    currentRecord=breached?'DRAFT FOR REVIEW — point-in-time observations do not establish monthly SLA eligibility. Confirm the exact service, monitoring period, exclusions, and claim requirements before sending. Any credit figure is an estimate, not an approved payment.\n\n'+data.letter:data.honesty_record;
+    currentRecord=breached?'DRAFT FOR REVIEW: point-in-time observations do not establish monthly SLA eligibility. Confirm the exact service, monitoring period, exclusions, and claim requirements before sending. Any credit figure is an estimate, not an approved payment.\n\n'+data.letter:data.honesty_record;
     $('record-title').textContent=breached?'Claim draft · review before filing':'Check record · no claim prepared';
     $('record-text').value=currentRecord||'';$('copy-status').textContent='';
     $('announcement').textContent='Verification complete. '+(breached?'Review the observations and draft.':'No compensation claim has been prepared.');
