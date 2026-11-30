@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DownProof — Downtime happens. Proof changes everything.</title>
 <meta name="description" content="Independent uptime checks, published SLA credit estimates, and evidence-backed claim drafts. Turn a service disruption into a clear record with DownProof.">
-<meta property="og:title" content="DownProof — Turn downtime into evidence"><meta property="og:image" content="/og.png"><meta name="theme-color" content="#080e13">
+<meta property="og:title" content="DownProof — Turn downtime into evidence"><meta property="og:image" content="/og.png"><meta name="theme-color" content="#0A0908">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="/design.js"></script><link rel="stylesheet" href="/design.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="nav-inner">
-<a class="brand" href="/" aria-label="DownProof home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DownProof</a>
+<a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="#FF4D00"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="/#checker" aria-current="page">Check</a><a href="/providers">Providers</a><a href="/receipts">Proof ledger</a><a href="/watch">Watchlist</a><a href="/guide">Filing guide</a></nav>
 <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" type="button">☼</button><a class="button compact" href="#checker">Launch a check</a><button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" type="button"><span></span><span></span></button></div>
 </div></header>
@@ -68,6 +68,31 @@
 <section class="section questions"><div class="wrap faq-grid"><div><div class="eyebrow">BEFORE YOU CHECK</div><h2>Good questions.<br>Clear answers.</h2><a class="text-button" href="/guide">Read the complete guide</a></div><div><details><summary>Is this checker really free?</summary><p>Yes. The web checker calls DownProof’s direct miner without a wallet or a charge. Paid Telegraph purchases are recorded separately in the proof ledger.</p></details><details><summary>Does a failed probe guarantee a credit?</summary><p>No. It records a point-in-time observation against the 1,000 ms threshold. Eligibility depends on the exact service, its policy, exclusions, and your monthly uptime records.</p></details><details><summary>What happens if the service is healthy?</summary><p>You receive an honest check record. DownProof does not draft a compensation claim when all samples meet the check threshold.</p></details><details><summary>Can I monitor services over time?</summary><p>The public watchlist shows the project’s configured nightly checks. These are free direct checks, not continuous monitoring or paid Telegraph receipts.</p></details></div></div></section>
 <section class="final-cta"><div class="wrap"><div class="eyebrow">KNOW WHAT HAPPENED.</div><h2>Bring a URL.<br>Leave with evidence.</h2><a class="button" href="#checker">Start your first check</a></div></section>
 </main>
-<footer class="site-footer"><div class="wrap footer-top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DownProof</a><p>Independent checks.<br>Accountable outcomes.</p><div class="footer-links"><a href="/providers">Providers</a><a href="/guide">Filing guide</a><a href="/watch">Watchlist</a><a href="/receipts">Proof ledger</a><a href="/health">Miner health</a><a href="/telegraph.yaml">Descriptor</a><a href="https://github.com/Jacksonx28/downproof">GitHub</a></div></div><div class="wrap footer-bottom"><span>Built for Telegraph Protocol · Season II</span><span>Verify first. Claim responsibly.</span></div></footer>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand-block">
+      <a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="#FF4D00"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a>
+      <p>Independent checks.<br>Accountable outcomes.</p>
+    </div>
+    <nav class="footer-group" aria-label="Product links">
+      <h2>Product</h2>
+      <a href="/#checker" aria-current="page">Run a check</a>
+      <a href="/providers">Providers</a>
+      <a href="/receipts">Proof ledger</a>
+      <a href="/watch">Watchlist</a>
+    </nav>
+    <nav class="footer-group" aria-label="Resource links">
+      <h2>Resources</h2>
+      <a href="/guide">Filing guide</a>
+      <a href="https://github.com/Jacksonx28/downproof" target="_blank" rel="noopener">GitHub repository</a>
+      <a href="/health">Miner health</a>
+      <a href="/telegraph.yaml">Miner descriptor</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>Built for Telegraph Protocol · Season II</span>
+    <span>Verify first. Claim responsibly.</span>
+  </div>
+</footer>
 <script src="/checker.js"></script>
 </body></html>

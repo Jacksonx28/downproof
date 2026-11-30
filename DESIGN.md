@@ -11,14 +11,15 @@ This redesign makes the specialist miner's job visible: probe a service, compare
 - [Godly](https://godly.design/) and [Lapa Ninja](https://www.lapa.ninja/): infrastructure-focused art direction and dimensional technical imagery.
 - Public Mobbin material was consulted; Refero was not accessible enough to use as a source. No reference site assets or proprietary component implementations were copied.
 
-The original SVG observatory uses layered metallic geometry, orbit paths, moving signal packets, a floating miner, and a scanning highlight. It is explicitly an illustration, not a live transaction or telemetry feed. All looping movement respects the user's reduced-motion preference.
+The original orange, black, and white identity is retained: the exact four-bar logo (first bar #FF4D00), DM Sans / Space Grotesk typography, and both original light and dark surface palettes. The SVG observatory uses graphite metallic geometry, orange signal packets, a floating miner with the original logo, and a scanning highlight. It is explicitly an illustration, not a live transaction or telemetry feed. All looping movement respects the user's reduced-motion preference.
 
 ## Interaction and data
 
 The existing Python miner, API contract, provider credit tables, and Telegraph purchase records remain the source of truth. New static asset routes use an exact allowlist. The watchlist reads the repository's dated `watch_results.json` record.
 
-- Persistent dark/light theme; responsive navigation with Escape dismissal.
-- Native page transitions where supported, button press feedback, and animated result changes.
+- Persistent dark/light theme using the original dp-theme preference and OS fallback; responsive navigation focuses its first link on opening and returns focus on Escape.
+- A consistent footer groups product and resource navigation on every page. Phone controls use larger touch targets.
+- Native page transitions where supported, button press feedback, staggered content entrances, menu and disclosure reveals, selected-page highlights, and animated result changes. Reduced-motion preferences disable movement and cancel active entrance animations.
 - Free direct checks with controlled test presets, provider suggestions, optional monthly inputs, raw evidence, copy, Markdown, and JSON exports.
 - Searchable provider policies and paid purchases; expandable receipts and attempt filters.
 - Interactive filing checklist and dated watch history.

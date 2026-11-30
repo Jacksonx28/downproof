@@ -18,14 +18,14 @@
 <meta name="twitter:title" content="DownProof Watch: nightly SLA rechecks">
 <meta name="twitter:description" content="Explore dated availability checks and response times from the DownProof watchlist. Historical measurements stay separate from paid Telegraph receipts.">
 <meta name="twitter:image" content="https://downproof.vercel.app/og.png">
-<meta name="theme-color" content="#071110">
+<meta name="theme-color" content="#0A0908">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="/design.js"></script>
 <link rel="stylesheet" href="/design.css">
 <style>
-.secondary-page{--ink:var(--text);--surface:var(--panel);--surface-2:var(--panel2);--ok:var(--green);--bad:var(--red);--body:Manrope,Arial,sans-serif;--display:Manrope,Arial,sans-serif}
+.secondary-page{--ink:var(--text);--surface:var(--panel);--surface-2:var(--panel2);--ok:var(--green);--bad:var(--red);--body:'DM Sans',Arial,sans-serif;--display:'Space Grotesk',Arial,sans-serif}
 .secondary-page .page-main{width:min(1220px,calc(100% - 80px));margin:0 auto;padding:72px 0 96px}
 .secondary-page .page-heading{display:grid;grid-template-columns:1fr .48fr;gap:60px;align-items:end;margin-bottom:52px}
 .secondary-page .page-heading h1{font-size:clamp(40px,5vw,66px);font-weight:500;line-height:1.1;letter-spacing:-.055em;margin:20px 0 24px;max-width:850px}
@@ -104,11 +104,36 @@
 </style>
 </head>
 <body class="secondary-page watch-page">
-<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="nav-inner"><a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="var(--accent)"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a><nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="/#checker">Check</a><a href="/providers">Providers</a><a href="/receipts">Proof ledger</a><a href="/watch" class="active" aria-current="page">Watchlist</a><a href="/guide">Filing guide</a></nav><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐</button><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></div></header>
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="nav-inner"><a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="#FF4D00"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a><nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="/#checker">Check</a><a href="/providers">Providers</a><a href="/receipts">Proof ledger</a><a href="/watch" class="active" aria-current="page">Watchlist</a><a href="/guide">Filing guide</a></nav><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐</button><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></div></header>
 <main class="page-main" id="main"><section class="page-heading"><div><div class="eyebrow">SCHEDULED OBSERVABILITY</div><h1>Your services.<br>Under observation.</h1><p>A public watchlist, a nightly check, and a dated record of what the miner observed. Historical results are snapshots of their check time, not a live status guarantee.</p></div><aside class="heading-aside"><div><strong>02:30 UTC</strong><span>NIGHTLY SCHEDULE</span></div><div><strong>Free direct</strong><span>PUBLIC MINER CHECKS</span></div></aside></section><div class="watch-banner"><div><h2>Quietly watching. Clearly recorded.</h2><p>The scheduled workflow checks the public demo services using the free direct miner. These results are stored separately from paid Telegraph receipts.</p></div><div class="watch-schedule">02:30 UTC<small>CONFIGURED NIGHTLY RUN</small></div></div>
 <section class="section"><div class="section-head"><h2>Observation feed</h2><p>Latest available results for each listed service. Each bar represents one recorded check; hover or focus for its timestamp.</p></div><div class="p-card"><div id="watch-list"><p class="loading-note">Loading the watchlist and recorded results…</p></div></div></section>
 <section class="section"><div class="section-head"><h2>A record you can inspect.</h2><p>Watchlist configuration and recorded results live in the public repository.</p></div><div class="cards"><article class="p-card"><h3>Add a service to the watchlist</h3><p>Edit the public watchlist in GitHub. The next scheduled workflow reads the updated list; this page does not create a private monitor or send alerts.</p><a class="button secondary" href="https://github.com/Jacksonx28/downproof/blob/main/watchlist.json" target="_blank" rel="noopener">View watchlist configuration</a></article><article class="p-card"><h3>Read the original measurements</h3><p>Every result includes its timestamp, HTTP response, latency, and threshold verdict. Check the source when you need the full context.</p><a class="button secondary" href="/watch_results.json">Open recorded results</a></article></div></section></main>
-<footer class="site-footer"><div class="footer-top"><a class="brand" href="/"><svg class="brand-icon" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="var(--accent)"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a><p>Evidence when it matters.<br>Clarity when it doesn’t.</p><nav aria-label="Footer"><a href="/guide">Filing guide</a><a href="/providers">Provider policies</a><a href="https://github.com/Jacksonx28/downproof" target="_blank" rel="noopener">GitHub</a><a href="/health">Miner health</a></nav></div><div class="footer-bottom"><span>Built for Telegraph Protocol Season II</span><span>Measured. Documented. Verifiable.</span></div></footer>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand-block">
+      <a class="brand" href="/" aria-label="DownProof home"><svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="8" height="48" rx="4" fill="#FF4D00"/><rect x="22" y="8" width="8" height="45" rx="4" fill="currentColor"/><rect x="34" y="8" width="8" height="37" rx="4" fill="currentColor"/><rect x="46" y="8" width="8" height="25" rx="4" fill="currentColor"/></svg><span>DownProof</span></a>
+      <p>Independent checks.<br>Accountable outcomes.</p>
+    </div>
+    <nav class="footer-group" aria-label="Product links">
+      <h2>Product</h2>
+      <a href="/#checker">Run a check</a>
+      <a href="/providers">Providers</a>
+      <a href="/receipts">Proof ledger</a>
+      <a href="/watch" aria-current="page">Watchlist</a>
+    </nav>
+    <nav class="footer-group" aria-label="Resource links">
+      <h2>Resources</h2>
+      <a href="/guide">Filing guide</a>
+      <a href="https://github.com/Jacksonx28/downproof" target="_blank" rel="noopener">GitHub repository</a>
+      <a href="/health">Miner health</a>
+      <a href="/telegraph.yaml">Miner descriptor</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>Built for Telegraph Protocol · Season II</span>
+    <span>Verify first. Claim responsibly.</span>
+  </div>
+</footer>
 <script>
 (() => {
 const box=document.getElementById('watch-list');
