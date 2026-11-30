@@ -251,6 +251,42 @@
       "breached": false,
       "summary": "https://api.github.com is UP: HTTP 200 in 10ms",
       "sla_summary": "SLA MET: service within agreed limits"
+    },
+    {
+      "checked_at": "2026-11-30T11:56:54Z",
+      "url": "https://github.com",
+      "provider": "Other",
+      "source": "public miner (free, not a paid engine purchase)",
+      "is_up": true,
+      "status_code": 200,
+      "latency_ms": 35,
+      "breached": false,
+      "summary": "https://github.com is UP: HTTP 200 in 35ms",
+      "sla_summary": "SLA MET: service within agreed limits"
+    },
+    {
+      "checked_at": "2026-11-30T11:56:54Z",
+      "url": "https://www.google.com",
+      "provider": "Other",
+      "source": "public miner (free, not a paid engine purchase)",
+      "is_up": true,
+      "status_code": 200,
+      "latency_ms": 46,
+      "breached": false,
+      "summary": "https://www.google.com is UP: HTTP 200 in 46ms",
+      "sla_summary": "SLA MET: service within agreed limits"
+    },
+    {
+      "checked_at": "2026-11-30T11:56:54Z",
+      "url": "https://api.github.com",
+      "provider": "Other",
+      "source": "public miner (free, not a paid engine purchase)",
+      "is_up": true,
+      "status_code": 200,
+      "latency_ms": 10,
+      "breached": false,
+      "summary": "https://api.github.com is UP: HTTP 200 in 10ms",
+      "sla_summary": "SLA MET: service within agreed limits"
     }
   ]
 }
